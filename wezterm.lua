@@ -1,7 +1,6 @@
--- save this file in in home directory as : .wezterm.lua
-
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
+local act = wezterm.action
 
 -- ==============================
 -- General
@@ -24,7 +23,7 @@ config.window_padding = {
 }
 
 config.colors = {
-	cursor_bg = "#7aa2f7",
+	-- cursor_bg = "#7aa2f7",
 	cursor_border = "#7aa2f7",
 }
 
@@ -87,6 +86,45 @@ config.keys = {
 		mods = "CTRL",
 		action = wezterm.action.ClearScrollback("ScrollbackAndViewport"),
 	},
+
+	-- Next tab
+	{
+		key = "l",
+		mods = "ALT",
+		action = wezterm.action.ActivateTabRelative(1),
+	},
+
+	-- Previous tab
+	{
+		key = "h",
+		mods = "ALT",
+		action = wezterm.action.ActivateTabRelative(-1),
+	},
+
+	{
+		key = "r",
+		mods = "ALT",
+		action = wezterm.action.PromptInputLine({
+			description = "Rename tab:",
+			action = wezterm.action_callback(function(window, pane, line)
+				if line then
+					window:active_tab():set_title(line)
+				end
+			end),
+		}),
+	},
+
+	-- Toggle zoom
+	{
+		key = "f",
+		mods = "ALT",
+		action = wezterm.action.TogglePaneZoomState,
+	},
+
+	-- Arrange Tabs
+	{ key = "{", mods = "SHIFT|ALT", action = act.MoveTabRelative(-1) },
+	{ key = "}", mods = "SHIFT|ALT", action = act.MoveTabRelative(1) },
+
 	-- Resize panes (vim style)
 	-- {
 	-- 	key = "h",
@@ -118,7 +156,8 @@ config.keys = {
 -- UI Styling
 -- ==============================
 
--- config.window_background_image = "/home/remotestate/Downloads/cityscape-night.jpg"
+config.window_background_opacity = 0.85
+-- config.window_background_image = "/home/remotestate/Downloads/wallpaperflare.com_wallpaper (8).jpg"
 -- config.window_background_image_hsb = {
 -- 	brightness = 0.02,
 -- 	saturation = 1.0,
@@ -130,7 +169,7 @@ config.keys = {
 -- 	brightness = 0.7,
 -- }
 
-config.colors.split = "#1e2030"
+config.colors.split = "#7078b8"
 
 config.window_frame = {
 	border_left_width = 2,
@@ -138,7 +177,7 @@ config.window_frame = {
 	border_top_height = 2,
 	border_left_color = "#1e2030",
 	border_right_color = "#1e2030",
-	border_bottom_color = "#1e2030",
+	border_bottom_color = "#4b507a",
 	border_top_color = "#1e2030",
 }
 
